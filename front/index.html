@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FridgeFinder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Encabezado: menú hamburguesa (solo con sesión iniciada) + logo -->
+    <header id="headerApp">
+        <button id="btnMenu" class="btnIcono" style="display: none;"><img src="img/menu.png" alt="Menú" class="iconoBoton"></button>
+        <button id="btnLogo" class="btnIcono">
+            <img src="img/logo.png" alt="FridgeFinder — volver al inicio" id="logoApp">
+        </button>
+    </header>
+
+    <!-- Aviso general: errores y mensajes que tienen que verse en cualquier pantalla -->
+    <p id="aviso" style="display: none;"></p>
+
+    <!-- Menú hamburguesa: oculto hasta que se abre con btnMenu -->
+    <nav id="menuHamburguesa" style="display: none;">
+        <button class="itemMenu" data-destino="perfil">
+            <img src="img/user.png" class="iconoMenu" alt=""> Mi perfil
+        </button>
+        <button class="itemMenu" data-destino="guardadas">
+            <img src="img/guardado.png" class="iconoMenu" alt=""> Recetas guardadas
+        </button>
+        <button class="itemMenu" data-destino="comunidad">
+            <svg class="iconoMenu" viewBox="0 0 24 24" fill="none" stroke="#5a2a27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.2c2.4.3 4 2.2 4 4.8"/></svg> Recetas de la comunidad
+        </button>
+        <button class="itemMenu" data-destino="publicar">
+            <svg class="iconoMenu" viewBox="0 0 24 24" fill="none" stroke="#5a2a27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Publicar receta
+        </button>
+        <button class="itemMenu" data-destino="salir">
+            <svg class="iconoMenu" viewBox="0 0 24 24" fill="none" stroke="#5a2a27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H10"/></svg> Cerrar sesión
+        </button>
+    </nav>
+
+    <!-- Pantalla: iniciar sesión -->
+    <div id="login" class="formulario">
+        <h1>Iniciar sesión</h1>
+        <p class="ayuda">Entrá para ver tus recetas guardadas y publicar las tuyas.</p>
+        <label for="loginUsuario">Usuario</label>
+        <input id="loginUsuario" type="text" placeholder="Tu usuario" autocomplete="username">
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+        <p id="mensajeLogin" class="mensajeForm"></p>
+        <button id="btnLogin" class="btnPrincipal">Entrar</button>
+        <button id="btnIrRegistro" class="btnSecundario">¿No tenés cuenta? Creala</button>
+    </div>
+
+    <!-- Pantalla: crear cuenta -->
+    <div id="registro" class="formulario" style="display: none;">
+        <h1>Crear cuenta</h1>
+        <p class="ayuda">Elegí un usuario y una contraseña de al menos 4 caracteres.</p>
+        <label for="registroUsuario">Usuario</label>
+        <input id="registroUsuario" type="text" placeholder="Elegí un usuario" autocomplete="username">
+        <label for="registroPassword">Contraseña</label>
+        <input id="registroPassword" type="password" placeholder="Elegí una contraseña" autocomplete="new-password">
+        <label for="registroPassword2">Repetí la contraseña</label>
+        <input id="registroPassword2" type="password" placeholder="Repetila" autocomplete="new-password">
+        <p id="mensajeRegistro" class="mensajeForm"></p>
+        <button id="btnRegistrar" class="btnPrincipal">Crear cuenta</button>
+        <button id="btnIrLogin" class="btnSecundario">¿Ya tenés cuenta? Entrá</button>
+    </div>
+
+    <!-- Pantalla: búsqueda y listado (TheMealDB) -->
+    <div id="busqueda" style="display: none;">
+        <p>¿Qué tenés en la heladera?</p>
+
+        <div id="chips"></div>
+
+        <input id="ingrediente" type="text" placeholder="Ej: chicken, tomato, onion">
+        <button id="btnAgregarIngrediente">Agregar</button>
+        <p class="ayuda">Escribilo en inglés (ej: chicken, tomato, cheese).</p>
+
+        <button id="btnBuscar">Buscar recetas</button>
+        <button id="btnVaciar">Vaciar todo</button>
+
+        <p id="mensaje"></p>
+
+        <div id="filtroPais">
+            <input id="inputPais" type="text" placeholder="Filtrar por país (ej: Spanish, Mexican, Italian)">
+            <button id="btnFiltrarPais">Filtrar</button>
+        </div>
+        <p class="ayuda">También en inglés (ej: Spanish, Mexican, Italian).</p>
+
+        <div id="opcionesListado">
+            <label for="selectTamanioPagina">Mostrar</label>
+            <select id="selectTamanioPagina">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+            </select>
+            <span>recetas por página</span>
+        </div>
+
+        <h2>Resultados</h2>
+        <div id="resultados"></div>
+        <div id="paginacion"></div>
+    </div>
+
+    <!-- Pantalla: detalle de una receta (de TheMealDB o de la comunidad) + reviews -->
+    <div id="detalle" style="display: none;">
+        <button id="btnVolverDetalle" class="btnVolverMenu"><img src="img/flecha-izquierda.png" class="iconoFlecha" alt=""> Volver</button>
+        <div id="detalleContenido"></div>
+        <div id="reviews"></div>
+    </div>
+
+    <!-- Pantalla: recetas guardadas -->
+    <div id="guardadas" style="display: none;">
+        <button class="btnVolverMenu" data-destino="busqueda"><img src="img/flecha-izquierda.png" class="iconoFlecha" alt=""> Volver</button>
+        <h1>Recetas guardadas</h1>
+        <div id="listaGuardadas"></div>
+    </div>
+
+    <!-- Pantalla: recetas de la comunidad -->
+    <div id="comunidad" style="display: none;">
+        <button class="btnVolverMenu" data-destino="busqueda"><img src="img/flecha-izquierda.png" class="iconoFlecha" alt=""> Volver</button>
+        <h1>Recetas de la comunidad</h1>
+        <p class="ayuda">Recetas que publicaron los usuarios de FridgeFinder.</p>
+        <div id="filtroComunidad">
+            <label for="selectFiltroCategoria">Categoría</label>
+            <select id="selectFiltroCategoria"></select>
+        </div>
+        <div id="listaComunidad"></div>
+    </div>
+
+    <!-- Pantalla: publicar una receta propia -->
+    <div id="publicar" class="formulario" style="display: none;">
+        <button class="btnVolverMenu" data-destino="busqueda"><img src="img/flecha-izquierda.png" class="iconoFlecha" alt=""> Volver</button>
+        <h1 id="tituloPublicar">Publicar receta</h1>
+        <label for="publicarNombre">Nombre de la receta</label>
+        <input id="publicarNombre" type="text" maxlength="60" placeholder="Ej: Flan casero">
+        <label for="publicarCategoria">Categoría</label>
+        <select id="publicarCategoria"></select>
+        <label for="publicarPais">País de origen (opcional)</label>
+        <input id="publicarPais" type="text" placeholder="Ej: Uruguay">
+        <label for="publicarImagen">Link de una foto (opcional)</label>
+        <input id="publicarImagen" type="text" placeholder="https://...">
+        <label for="publicarIngredientes">Ingredientes (uno por línea)</label>
+        <textarea id="publicarIngredientes" rows="5" placeholder="6 huevos&#10;1 litro de leche"></textarea>
+        <label for="publicarInstrucciones">Preparación</label>
+        <textarea id="publicarInstrucciones" rows="6" placeholder="Contá paso a paso cómo se hace"></textarea>
+        <p id="mensajePublicar" class="mensajeForm"></p>
+        <button id="btnPublicar" class="btnPrincipal">Publicar</button>
+        <button id="btnCancelarEdicion" class="btnSecundario" style="display: none;">Cancelar edición</button>
+
+        <h2>Mis recetas publicadas</h2>
+        <div id="listaMisRecetas"></div>
+    </div>
+
+    <!-- Pantalla: mi perfil -->
+    <div id="perfil" style="display: none;">
+        <button class="btnVolverMenu" data-destino="busqueda"><img src="img/flecha-izquierda.png" class="iconoFlecha" alt=""> Volver</button>
+        <h1>Mi perfil</h1>
+        <img src="img/user.png" class="iconoGrande" alt="">
+        <div id="perfilContenido"></div>
+    </div>
+
+    <footer id="creditos">
+        Recetas e imágenes de la búsqueda: <a href="https://www.themealdb.com" target="_blank">TheMealDB</a>.
+        Las recetas de la comunidad las publican los usuarios de FridgeFinder.
+    </footer>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

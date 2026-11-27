@@ -1,0 +1,1263 @@
+:root {
+    --crema: #fdf3e3;
+    --crema-oscuro: #f3e6cf;
+    --marron: #5a2a27;
+    --marron-suave: #8a6a60;
+    --oliva: #7a9a4a;
+    --oliva-oscuro: #65813c;
+    --oliva-claro: #e8efd9;
+    --rosa: #e8c4c0;
+    --rosa-claro: #f7dedb;
+    --rojo: #c8473f;
+    --rojo-oscuro: #a8352f;
+    --rojo-claro: #fbe4e1;
+    --blanco: #fffdf9;
+    --borde: #ead9c3;
+    --sombra-suave: 0 2px 8px rgba(90, 42, 39, 0.08);
+    --sombra-media: 0 8px 24px rgba(90, 42, 39, 0.12);
+    --radio: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Baloo 2', Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    background-color: var(--crema);
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(200, 71, 63, 0.10), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(122, 154, 74, 0.12), transparent 45%);
+    max-width: 540px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px 20px 48px;
+    color: var(--marron);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#busqueda,
+#detalle,
+#guardadas,
+#perfil,
+#ayuda,
+#ajustes {
+    animation: aparecer 0.3s ease both;
+}
+
+#menuHamburguesa {
+    animation: aparecer 0.18s ease both;
+}
+
+#headerApp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed var(--borde);
+}
+
+.btnIcono {
+    background: var(--blanco);
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borde);
+}
+
+.btnIcono:hover {
+    background-color: var(--rojo-claro);
+    transform: translateY(-1px);
+}
+
+#btnLogo {
+    background: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 14px;
+    padding: 2px 8px;
+}
+
+#btnLogo:hover {
+    background: none;
+    transform: scale(1.03);
+}
+
+.iconoBoton {
+    width: 26px;
+    height: 26px;
+}
+
+#logoApp {
+    height: 68px;
+    width: auto;
+    display: block;
+}
+
+#menuHamburguesa {
+    position: absolute;
+    top: 96px;
+    left: 20px;
+    min-width: 230px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 8px;
+    z-index: 10;
+    box-shadow: var(--sombra-media);
+}
+
+.itemMenu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--marron);
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.itemMenu:hover {
+    background-color: var(--rojo-claro);
+    color: var(--rojo-oscuro);
+}
+
+.iconoMenu {
+    width: 22px;
+    height: 22px;
+}
+
+.iconoFlecha {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+}
+
+.iconoGrande {
+    width: 96px;
+    height: 96px;
+    padding: 22px;
+    display: block;
+    margin: 14px 0;
+    background-color: var(--rosa-claro);
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.btnVolverMenu {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    color: var(--marron);
+    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--sombra-suave);
+}
+
+.btnVolverMenu:hover {
+    background-color: var(--rojo-claro);
+    color: var(--rojo-oscuro);
+}
+
+h1,
+h2 {
+    color: var(--oliva);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+button {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 0.18s ease, color 0.18s ease,
+        transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(200, 71, 63, 0.35);
+    outline-offset: 2px;
+}
+
+input {
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--borde);
+    background-color: var(--blanco);
+    color: var(--marron);
+    font-size: 15px;
+    min-width: 0;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input::placeholder {
+    color: #b59a8f;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 4px rgba(200, 71, 63, 0.15);
+}
+
+#busqueda {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
+    row-gap: 10px;
+    align-items: center;
+}
+
+#busqueda[style*="none"] {
+    display: none !important;
+}
+
+#busqueda > * {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#busqueda > p:first-child {
+    order: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--marron);
+    line-height: 1.2;
+}
+
+#chips {
+    order: 1;
+}
+
+#ingrediente {
+    order: 2;
+    grid-column: 1;
+}
+
+#btnAgregarIngrediente {
+    order: 3;
+    grid-column: 2;
+    background-color: var(--oliva);
+    color: white;
+}
+
+#btnAgregarIngrediente:hover {
+    background-color: var(--oliva-oscuro);
+}
+
+#btnAgregarIngrediente + .ayuda {
+    order: 4;
+}
+
+#filtroPais {
+    order: 5;
+}
+
+#filtroPais + .ayuda {
+    order: 6;
+}
+
+#btnBuscar {
+    order: 7;
+}
+
+#btnVaciar {
+    order: 8;
+}
+
+#mensaje {
+    order: 9;
+}
+
+#opcionesListado {
+    order: 10;
+}
+
+#busqueda > h2 {
+    order: 11;
+}
+
+#resultados {
+    order: 12;
+}
+
+#paginacion {
+    order: 13;
+}
+
+.ayuda {
+    font-size: 13px;
+    color: var(--marron-suave);
+    padding-left: 6px;
+}
+
+#chips:empty {
+    display: none;
+}
+
+#chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--rojo);
+    color: white;
+    padding: 4px 6px 4px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(200, 71, 63, 0.3);
+    animation: aparecer 0.2s ease both;
+}
+
+.btnSacarChip {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btnSacarChip:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+#filtroPais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 14px;
+    background-color: var(--blanco);
+    border: 1.5px dashed var(--borde);
+    border-radius: var(--radio);
+}
+
+#filtroPais::before {
+    content: "Filtrar por país (opcional)";
+    flex: 0 0 100%;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--marron);
+}
+
+#filtroPais input {
+    flex: 1;
+}
+
+#btnFiltrarPais {
+    background-color: var(--oliva-claro);
+    color: var(--oliva-oscuro);
+}
+
+#btnFiltrarPais:hover {
+    background-color: var(--oliva);
+    color: white;
+}
+
+#btnBuscar {
+    display: block;
+    width: 100%;
+    background-color: var(--rojo);
+    color: white;
+    margin-top: 6px;
+    padding: 14px;
+    font-size: 17px;
+    box-shadow: 0 6px 16px rgba(200, 71, 63, 0.35);
+}
+
+#btnBuscar:hover {
+    background-color: var(--rojo-oscuro);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(200, 71, 63, 0.4);
+}
+
+#btnVaciar {
+    background: none;
+    color: var(--marron-suave);
+    display: block;
+    justify-self: center;
+    font-size: 14px;
+    padding: 6px 14px;
+    grid-column: 1 / -1;
+}
+
+#btnVaciar:hover {
+    background-color: var(--rosa-claro);
+    color: var(--rojo-oscuro);
+}
+
+#mensaje {
+    color: var(--rojo-oscuro);
+    background-color: var(--rojo-claro);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+}
+
+#mensaje:empty {
+    display: none;
+}
+
+#opcionesListado {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--marron-suave);
+}
+
+#selectTamanioPagina {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 6px 32px 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--oliva);
+    background-color: var(--blanco);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%237a9a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: var(--marron);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+#selectTamanioPagina:hover {
+    background-color: var(--oliva-claro);
+}
+
+#resultados,
+#listaGuardadas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--rosa-claro);
+    border: 1px solid rgba(200, 71, 63, 0.15);
+    border-radius: var(--radio);
+    padding: 10px 12px 10px 10px;
+    cursor: pointer;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    animation: aparecer 0.3s ease both;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-media);
+    background-color: var(--rosa);
+}
+
+.card > img {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.card h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--marron);
+}
+
+.btnGuardar {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    padding: 0;
+    margin: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--sombra-suave);
+}
+
+.btnGuardar:hover {
+    background-color: var(--rojo-claro);
+    transform: scale(1.1);
+}
+
+.btnGuardar .iconoGuardar {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+#resultados > p,
+#listaGuardadas > p {
+    text-align: center;
+    color: var(--marron-suave);
+    padding: 24px 16px;
+    background-color: var(--blanco);
+    border: 1.5px dashed var(--borde);
+    border-radius: var(--radio);
+    margin: 0;
+}
+
+#paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#btnPaginaAnterior,
+#btnPaginaSiguiente {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    color: var(--marron);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    box-shadow: var(--sombra-suave);
+}
+
+#btnPaginaAnterior:not(:disabled):hover,
+#btnPaginaSiguiente:not(:disabled):hover {
+    background-color: var(--oliva);
+    border-color: var(--oliva);
+    color: white;
+}
+
+#detalleContenido {
+    position: relative;
+}
+
+#detalleContenido > img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: var(--sombra-media);
+    margin-bottom: 16px;
+}
+
+#detalleContenido > .btnGuardar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    box-shadow: var(--sombra-media);
+}
+
+#detalleContenido > .btnGuardar .iconoGuardar {
+    width: 22px;
+    height: 22px;
+}
+
+#detalleContenido h1 {
+    color: var(--rojo);
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+#detalleContenido > p:first-of-type {
+    display: inline-block;
+    background-color: var(--oliva-claro);
+    color: var(--oliva-oscuro);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+#detalleContenido h2 {
+    margin-top: 22px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--rosa);
+}
+
+#detalleContenido ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+#detalleContenido li {
+    position: relative;
+    padding: 8px 14px 8px 36px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+#detalleContenido li::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background-color: var(--rojo);
+    border-radius: 50%;
+}
+
+#detalleContenido p {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+#detalleContenido a {
+    display: inline-block;
+    margin-top: 12px;
+    background-color: var(--rojo);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(200, 71, 63, 0.35);
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+#detalleContenido a:hover {
+    background-color: var(--rojo-oscuro);
+    transform: translateY(-2px);
+}
+
+#perfil p,
+#ayuda p,
+#ajustes p {
+    color: var(--marron-suave);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 16px 40px;
+    }
+
+    #menuHamburguesa {
+        left: 16px;
+    }
+
+    #logoApp {
+        height: 60px;
+    }
+
+    #busqueda > p:first-child {
+        font-size: 22px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    #detalleContenido h1 {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===================== Obligatorio 2: sesión, comunidad, reviews ===================== */
+
+#login,
+#registro,
+#comunidad,
+#publicar {
+    animation: aparecer 0.3s ease both;
+}
+
+#aviso {
+    margin: 0 0 14px;
+    padding: 10px 16px;
+    background-color: var(--rojo-claro);
+    color: var(--rojo-oscuro);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+}
+
+#mensaje.ok,
+.mensajeForm.ok {
+    background-color: var(--oliva-claro);
+    color: var(--oliva-oscuro);
+}
+
+/* Formularios (login, registro, publicar) */
+
+.formulario label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--marron);
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+}
+
+textarea,
+select {
+    padding: 11px 16px;
+    border-radius: 18px;
+    border: 1.5px solid var(--borde);
+    background-color: var(--blanco);
+    color: var(--marron);
+    font-size: 15px;
+    font-weight: 500;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 4px rgba(200, 71, 63, 0.15);
+}
+
+#publicarCategoria,
+#selectFiltroCategoria,
+#reviewPuntaje {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    border-radius: 999px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23c8473f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+
+#login,
+#registro {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    padding: 24px 22px;
+    box-shadow: var(--sombra-media);
+}
+
+#login h1,
+#registro h1 {
+    color: var(--rojo);
+    margin-bottom: 4px;
+}
+
+.btnPrincipal {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    font-size: 16px;
+    background-color: var(--rojo);
+    color: white;
+    box-shadow: 0 6px 16px rgba(200, 71, 63, 0.3);
+}
+
+.btnPrincipal:hover {
+    background-color: var(--rojo-oscuro);
+    transform: translateY(-1px);
+}
+
+.btnSecundario {
+    display: block;
+    margin: 12px auto 0;
+    background: none;
+    color: var(--marron-suave);
+    font-size: 14px;
+}
+
+.btnSecundario:hover {
+    background-color: var(--rosa-claro);
+    color: var(--rojo-oscuro);
+}
+
+.mensajeForm {
+    margin: 12px 0 0;
+    padding: 9px 14px;
+    background-color: var(--rojo-claro);
+    color: var(--rojo-oscuro);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.mensajeForm:empty {
+    display: none;
+}
+
+#publicar h2 {
+    margin-top: 32px;
+}
+
+/* Listados de comunidad y mis recetas */
+
+#listaComunidad,
+#listaMisRecetas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#listaComunidad > p,
+#listaMisRecetas > p {
+    text-align: center;
+    color: var(--marron-suave);
+    padding: 24px 16px;
+    background-color: var(--blanco);
+    border: 1.5px dashed var(--borde);
+    border-radius: var(--radio);
+    margin: 0;
+}
+
+#filtroComunidad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 16px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.cardTexto {
+    flex: 1;
+    min-width: 0;
+}
+
+.card h3 {
+    flex: none;
+}
+
+.subtitulo {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--marron-suave);
+}
+
+.sinFoto {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    background-color: var(--rosa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+#detalleContenido > .sinFotoGrande {
+    width: 100%;
+    height: 200px;
+    border-radius: 22px;
+    background-color: var(--rosa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    margin-bottom: 16px;
+}
+
+#detalleContenido .textoLibre {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+.btnEliminarReceta,
+.btnBorrarReview {
+    background: none;
+    border: 1.5px solid var(--rojo);
+    color: var(--rojo);
+    padding: 5px 14px;
+    font-size: 13px;
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+.card .btnEliminarReceta {
+    margin-top: 0;
+}
+
+.btnEliminarReceta:hover,
+.btnBorrarReview:hover {
+    background-color: var(--rojo-claro);
+}
+
+/* Reviews */
+
+#reviews {
+    margin-top: 30px;
+}
+
+.resumenReviews {
+    margin: 0 0 14px;
+    font-weight: 700;
+    color: var(--marron-suave);
+}
+
+.estrellas {
+    color: var(--rojo);
+    letter-spacing: 2px;
+}
+
+.review {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.reviewCabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review p {
+    margin: 6px 0 0;
+    white-space: pre-line;
+}
+
+.formReview {
+    background-color: var(--rosa-claro);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 16px;
+}
+
+.formReview h3 {
+    margin: 0 0 12px;
+    color: var(--marron);
+}
+
+.formReview select,
+.formReview textarea {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Perfil */
+
+.perfilNombre {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--marron);
+}
+
+.perfilDatos {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.perfilDatos div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 10px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+}
+
+.perfilDatos strong {
+    font-size: 30px;
+    color: var(--rojo);
+    line-height: 1.1;
+}
+
+.perfilDatos span {
+    font-size: 13px;
+    color: var(--marron-suave);
+}
+
+/* Créditos */
+
+#creditos {
+    margin-top: 44px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--marron-suave);
+}
+
+#creditos a {
+    color: var(--rojo);
+}
+
+/* ===================== Responsive: tablet y escritorio ===================== */
+
+/* Tablet */
+@media (min-width: 700px) {
+    body {
+        max-width: 880px;
+        padding: 28px 32px 56px;
+    }
+
+    #menuHamburguesa {
+        top: 112px;
+        left: 32px;
+    }
+
+    #logoApp {
+        height: 76px;
+    }
+
+    #resultados,
+    #listaGuardadas,
+    #listaComunidad,
+    #listaMisRecetas {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    #resultados > p,
+    #listaGuardadas > p,
+    #listaComunidad > p,
+    #listaMisRecetas > p {
+        grid-column: 1 / -1;
+    }
+
+    /* Login, registro y publicar: tarjeta centrada, no a lo ancho */
+    #login,
+    #registro {
+        max-width: 460px;
+        margin: 32px auto 0;
+        padding: 32px 30px;
+    }
+
+    #publicar {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    #detalle {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    #detalleContenido > img {
+        max-height: 400px;
+    }
+}
+
+/* Escritorio */
+@media (min-width: 1100px) {
+    body {
+        max-width: 1180px;
+        padding: 32px 48px 64px;
+    }
+
+    #menuHamburguesa {
+        top: 120px;
+        left: 48px;
+    }
+
+    #logoApp {
+        height: 84px;
+    }
+
+    #resultados,
+    #listaGuardadas,
+    #listaComunidad,
+    #listaMisRecetas {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    /* El buscador se queda angosto y centrado; los resultados usan todo el ancho */
+    #busqueda {
+        grid-template-columns: 1fr minmax(0, 520px) auto 1fr;
+    }
+
+    #busqueda > p:first-child,
+    #chips,
+    #btnAgregarIngrediente + .ayuda,
+    #filtroPais,
+    #filtroPais + .ayuda,
+    #btnBuscar,
+    #btnVaciar,
+    #mensaje {
+        grid-column: 2 / 4;
+    }
+
+    #ingrediente {
+        grid-column: 2;
+    }
+
+    #btnAgregarIngrediente {
+        grid-column: 3;
+    }
+
+    #busqueda > p:first-child {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    #detalle {
+        max-width: 860px;
+    }
+}
+
+/* Pantallas muy grandes: que no se estire de más */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1320px;
+    }
+
+    #resultados,
+    #listaGuardadas,
+    #listaComunidad,
+    #listaMisRecetas {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Botones de editar (recetas y reviews) */
+
+.btnEditarReceta,
+.btnEditarReview {
+    background: none;
+    border: 1.5px solid var(--oliva);
+    color: var(--oliva-oscuro);
+    padding: 5px 14px;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.btnEditarReceta:hover,
+.btnEditarReview:hover {
+    background-color: var(--oliva-claro);
+}
+
+.accionesCard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.accionesCard button {
+    margin: 0;
+}
+
+.accionesDetalle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.accionesDetalle button {
+    margin: 0;
+}

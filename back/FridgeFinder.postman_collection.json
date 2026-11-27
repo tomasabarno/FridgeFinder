@@ -1,0 +1,747 @@
+{
+  "info": {
+    "name": "FridgeFinder · Obligatorio 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "fridge",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "idUsuario",
+      "value": "PEGAR_ACA_EL_ID_QUE_DEVUELVE_EL_REGISTRO"
+    },
+    {
+      "key": "idReceta",
+      "value": "PEGAR_ACA_EL__id_DE_LA_RECETA_PUBLICADA"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Bienvenida (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": []
+        }
+      }
+    },
+    {
+      "name": "2 · Registrar usuario (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/usuarios",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"tomas\",\n  \"password\": \"clave1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3 · Registrar SIN usuario (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/usuarios",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"clave1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4 · Registrar usuario repetido (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/usuarios",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"tomas\",\n  \"password\": \"clave1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5 · Login correcto (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/login",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"tomas\",\n  \"password\": \"clave1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6 · Login con contraseña mal (401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/login",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"tomas\",\n  \"password\": \"mala\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7 · Guardar receta (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idReceta\": \"52772\",\n  \"nombre\": \"Teriyaki Chicken Casserole\",\n  \"imagen\": \"https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8 · Guardar la misma otra vez (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idReceta\": \"52772\",\n  \"nombre\": \"Teriyaki Chicken Casserole\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "9 · Guardar SIN nombre (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idReceta\": \"1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 · Listar mis guardadas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 · Quitar receta (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}/52772",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}",
+            "52772"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12 · Quitarla otra vez (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/guardadas/{{idUsuario}}/52772",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "{{idUsuario}}",
+            "52772"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 · Usuario que no existe (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/guardadas/ffffffffffffffffffffffff",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "guardadas",
+            "ffffffffffffffffffffffff"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 · Ruta que no existe (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/postres",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "postres"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15 · Categorías de recetas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/recetas/categorias",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas",
+            "categorias"
+          ]
+        }
+      }
+    },
+    {
+      "name": "16 · Publicar receta (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/recetas",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"nombre\": \"Flan casero\",\n  \"categoria\": \"Postre\",\n  \"pais\": \"Uruguay\",\n  \"imagen\": \"https://ejemplo.com/flan.jpg\",\n  \"ingredientes\": \"6 huevos\\n1 litro de leche\\n1 taza de azúcar\",\n  \"instrucciones\": \"Mezclar todo y hornear a baño maría.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "17 · Publicar la misma otra vez (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/recetas",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"nombre\": \"Flan casero\",\n  \"ingredientes\": \"x\",\n  \"instrucciones\": \"y\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "18 · Publicar SIN ingredientes (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/recetas",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"nombre\": \"Torta\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "19 · Listar recetas de la comunidad (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/recetas",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "20 · Ver una receta (200) — pegar el _id en la URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/recetas/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas",
+            "{{idReceta}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "21 · Editar mi receta (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/recetas/{{idUsuario}}/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas",
+            "{{idUsuario}}",
+            "{{idReceta}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Flan casero\",\n  \"categoria\": \"Postre\",\n  \"pais\": \"Uruguay\",\n  \"imagen\": \"https://ejemplo.com/flan.jpg\",\n  \"ingredientes\": \"6 huevos\\n1 litro de leche\\n1 taza de azúcar\\n1 cucharada de vainilla\",\n  \"instrucciones\": \"Mezclar todo y hornear a baño maría una hora.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "22 · Editar receta SIN nombre (400)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/recetas/{{idUsuario}}/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas",
+            "{{idUsuario}}",
+            "{{idReceta}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\",\n  \"categoria\": \"Postre\",\n  \"ingredientes\": \"x\",\n  \"instrucciones\": \"y\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "23 · Dejar una review (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"puntaje\": 5,\n  \"comentario\": \"Riquísimo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "24 · Review con puntaje 9 (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"puntaje\": 9,\n  \"comentario\": \"x\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "25 · Segunda review del mismo usuario (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idUsuario\": \"{{idUsuario}}\",\n  \"puntaje\": 4,\n  \"comentario\": \"otra\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "26 · Listar reviews (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "27 · Editar mi review (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}",
+            "{{idUsuario}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"puntaje\": 4,\n  \"comentario\": \"Riquísimo, pero la próxima con menos azúcar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "28 · Borrar mi review (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/reviews/{{idReceta}}/{{idUsuario}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "reviews",
+            "{{idReceta}}",
+            "{{idUsuario}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "29 · Borrar mi receta (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{fridge}}/recetas/{{idUsuario}}/{{idReceta}}",
+          "host": [
+            "{{fridge}}"
+          ],
+          "path": [
+            "recetas",
+            "{{idUsuario}}",
+            "{{idReceta}}"
+          ]
+        }
+      }
+    }
+  ]
+}
