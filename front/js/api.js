@@ -2,7 +2,7 @@
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1"
 
 // Dirección de NUESTRO servidor. Cuando se publique online, se cambia solo esta línea.
-const API_PROPIA = "http://localhost:3000"
+const API_PROPIA = "https://fridgefinder-spj7.onrender.com"
 
 // ===================== TheMealDB =====================
 
